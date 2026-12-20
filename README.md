@@ -1,2 +1,64 @@
-# a-online-test-project
-ā.online Test Project · Try 10 fictional customers across Web, Bank, CRM and App. Download and reopen six files with V.DB or link an existing customer list.
+# ā.online Test Project
+
+[Try the workspace](https://vihargadhesariya.github.io/a-online-test-project/) · [Download the ten-customer kit](https://vihargadhesariya.github.io/a-online-test-project/Sample-kit.zip) · [Read the guide](https://vihargadhesariya.github.io/a-online-test-project/#guide)
+
+Meridian is a fictional company. Each of its ten customers has a website profile, a branch service request, a CRM follow-up and app preferences. The four views share one record per customer.
+
+**Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. It has no customer authentication, payments, mail delivery or activation service. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
+
+## Try it in two minutes
+
+1. Select **C-001 · Aanya Patel**. Click **Open sample**, visit the four tabs and close the record.
+2. Turn off **PAPA**. The record needs all six matching parts. Choose **Restore all**.
+3. Download **Personal page**, **Six files** and **Company share**. Alternatively, unzip the sample kit once and open the C-001 folder.
+4. Open `first.html` in a recent browser with Web Crypto. Select **Choose files** and pick `C-001-r1.vdb` and `C-001-r1.zip` together. You can also select the .vdb first and the ZIP second. Choose **Open record**. On phones that preview HTML without running it, use the online workspace with the same customer selected.
+5. Change the CRM stage or add a fictional note. Select **Save revision**. Download both revision 2 files. Reopen the new pair in the personal page. Keep the six parts with the customer.
+6. In the original [company tab](https://vihargadhesariya.github.io/a-online-test-project/#database), find **Accept an updated share**, select C-001 and choose only the new .vdb. Compare the full fingerprint shown by both pages before accepting. Download **V.DB**. Reusing the same update should be refused.
+
+Editing directly in the company workspace updates its in-memory database immediately. Skip the acceptance step for that route. Each save creates a new pair. Earlier matching pairs can still be opened separately. An explicit snapshot restore can roll the company back.
+
+## Two database examples
+
+| Option | How to try it | Result |
+| --- | --- | --- |
+| Direct V.DB | Download V.DB, refresh, then choose Load V.DB. | One SQLite snapshot with ten shares. Supply the matching ZIP for an updated record. |
+| Existing data | Choose Use example list or load [existing.csv](existing.csv). Select Joined CSV. | The report joins the plan and branch to the current share revision by customer ID. The input rows stay unchanged. |
+
+For CSV tests use the header `customer_id,plan,branch`, one unique C-001 style ID per row, and simple alphanumeric plan and branch names. The example supports 1 to 200 rows with at least one matching customer ID. Only snapshots from this project can be reloaded. The browser does not connect to live databases.
+
+To inspect a copy of the fictional SQLite snapshot in a SQLite viewer, run this read-only query.
+
+```sql
+SELECT customer_id, revision, length(vdb) AS share_bytes
+FROM company ORDER BY customer_id;
+```
+
+## What's in each folder
+
+- `first.html` is the offline test page for one ID.
+- The customer ZIP contains PAPA, JALJO, KRISHNA, LITITI, MEMOA and CAMOB as six .dot files. Leave it intact or select all six parts. Do not open .dot files in a word processor.
+- The matching `.vdb` is one company share. Only this file goes back to the fictional operator after an offline update.
+- The root of the kit holds `V.DB`, `existing.csv` and `START.txt`.
+
+The public exercise uses its own training format. The browser checks the selected ID, part set and revision before opening a record. For incoming updates it checks the previous share digest and next revision. The operator cannot validate a new record's contents using the share alone. File checks do not establish who sent the update. Never use this exercise for real banking or customer records.
+
+## Private K7 trial
+
+The public samples and the original K7 0.50 installation use **different formats**. Keep them separate. [k7_trial.py](k7_trial.py) is an optional local operator adapter for the original K7 API. There is no K7 or issuer software in this repository.
+
+1. Follow the [official setup and handover guide](https://xn--yda.online/docs.html#handover) for a separate, authorised K7 test installation on a private machine. Use its Python environment. Keep this installation outside the web folder and outside Git.
+2. Copy only `k7_trial.py` and `existing.csv` next to `start.py` in that installation. Choose **one** storage mode once. Use `python k7_trial.py prepare direct` for K7's own V.DB or `python k7_trial.py prepare existing` for a new SQLite database seeded with the ten fictional customers. The latter passes its connection to K7. Use a separate installation to compare the other option.
+3. Run `python k7_trial.py enrol C-001`. Keep the generated `test-company/C-001/first.html` private. Verify the fingerprint through a separate trusted channel. Repeat for C-002 through C-010 as needed. Keep the initial page and the original database. Do not enrol an ID twice.
+4. The fictional holder follows the **K7** page locally, keeps the private parts and returns only the K7 .vdb. Obtain the verified SHA-256 separately. Replace the placeholders in the commands below with the actual verified values.
+
+```sh
+python k7_trial.py link C-001 original.vdb VERIFIED_SHA256
+python k7_trial.py export C-001 returned.vdb
+python k7_trial.py update C-001 updated.vdb NEW_VERIFIED_SHA256 PRIOR_REVISION
+```
+
+The export is written under the customer's trial folder. Use a new filename each time. Confirm the current accepted revision before updating. Save receipts and backups privately. Stop on mismatches. Follow K7's own recovery guidance instead of resetting the store.
+
+This local adapter assumes a trusted operator and fixed fictional IDs. A deployed product would need its own authenticated sessions, account permissions, server-side verification and recovery procedures. Never expose the command line to visitors.
+
+[ā.online](https://xn--yda.online/) · Developed by [Vihar Gadhesariya](https://github.com/Vihargadhesariya)

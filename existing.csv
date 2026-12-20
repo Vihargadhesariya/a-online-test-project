@@ -1,0 +1,11 @@
+customer_id,plan,branch
+C-001,Plus,North
+C-002,Basic,South
+C-003,Team,West
+C-004,Plus,East
+C-005,Basic,North
+C-006,Team,South
+C-007,Plus,West
+C-008,Basic,East
+C-009,Team,North
+C-010,Plus,South
