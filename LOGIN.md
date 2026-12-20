@@ -1,8 +1,22 @@
 # Login with ā.online
 
+## Try the public company login
+
+[Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
+
+1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Customers** first.
+2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
+3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
+4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
+5. Choose **Back to account** and **Open record**. Approve this separate request. The four read-only views close after 90 seconds or when you choose **Clear & lock**.
+
+**Log out** keeps the temporary test box available. **End practice**, leaving the Login page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Customers.
+
+## Private Joint Access 0.51
+
 **For a separately installed Joint Access 0.51 evaluation.** The public Meridian workspace uses fictional samples and publishes their parts. Never select a personal box, company invitation, customer record or activation file there. Downloading this test project does not install a login service.
 
-## Customer
+### Customer
 
 1. Check the company address independently. Use the private invitation on the company's own page. Choose a six-digit PIN and save vihar.box. Verify the download before completing setup.
 2. Start sign-in on the company's website. On its approved page, select your current box or all six matching private parts. Choose **Login with ā.online**.
@@ -12,7 +26,7 @@
 
 Keep the private parts, PIN and return code away from support agents. After three incorrect approved PIN attempts the account pauses for 48 hours. One more wrong approved attempt after that delay pauses it for six days. A final mistake after both parties acknowledge the warning permanently retires the account's access keys in that installation. There is no reset in the evaluation service.
 
-## Developer
+### Developer
 
 Run the private company package on a verified K7 0.50 installation. Keep the service, ledger and credentials outside Git and outside the web root. The private package includes a local login example and a guide to binding the start and redemption steps to the same application session. A public button alone cannot authenticate anyone.
 

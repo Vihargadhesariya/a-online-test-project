@@ -4,9 +4,21 @@
 
 Meridian is a fictional company. Each of its ten customers has a website profile, a branch service request, a CRM follow-up and app preferences. The four views share one record per customer.
 
-**Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. It has no customer authentication, payments, mail delivery or activation service. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
+**Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. The login exercise simulates both roles. There is no real account service, payment processing, mail delivery or activation. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
-[Login with ā.online](LOGIN.md) covers the separate Joint Access evaluation and its customer approval flow.
+## Try the public company login
+
+[Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
+
+1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Customers** first.
+2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
+3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
+4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
+5. Choose **Back to account** and **Open record**. Approve this separate request. The four read-only views close after 90 seconds or when you choose **Clear & lock**.
+
+**Log out** keeps the temporary test box available. **End practice**, leaving the Login page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Customers.
+
+See [Login with ā.online](LOGIN.md) for the separate private Joint Access evaluation.
 
 ## Try a digital signature
 
