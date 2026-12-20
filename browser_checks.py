@@ -44,7 +44,44 @@ def run(browser,tmp):
             assert (tmp/path).resolve().is_relative_to(tmp)
         z.extractall(tmp)
     company=tab()
-    company.goto((ROOT/'index.html').as_uri())
+    url=(ROOT/'index.html').as_uri()
+    quick=tab(375)
+    quick.goto(url+'#customers')
+    quick.click('#easyStart')
+    expect(quick.locator('[data-pick]')).to_have_count(10)
+    quick.fill('.quick-filter input','002')
+    quick.click('[data-pick="C-002"]')
+    quick.click('#jaConfirm')
+    expect(quick.locator('#jaHint')).to_contain_text('locked')
+    saved=save(quick,'#easySave','saved.zip')
+    # ZIP containers may differ in metadata. Compare all six entries.
+    with zipfile.ZipFile(saved) as held,zipfile.ZipFile(tmp/'C-002'/'C-002-r1.zip') as known:
+        assert len(held.namelist())==6 and set(held.namelist())==set(known.namelist())
+        for part in known.namelist():
+            assert held.read(part)==known.read(part)
+    quick.click('#jaOut')
+    quick.reload()
+    quick.set_input_files('#quickFile',saved)
+    expect(quick.locator('#jaBody')).to_contain_text('Ethan Brooks')
+    for action in ['jaConfirm','jaRead','jaConfirm']:
+        quick.click('#'+action)
+    expect(quick.locator('.ja-record .ja-panel')).to_have_count(4)
+    fits(quick)
+    for action in ['jaClose','jaSign','jaConfirm','jaVerify']:
+        quick.click('#'+action)
+    expect(quick.locator('#jaMessage')).to_contain_text('Verified.')
+    quick.click('#jaChange')
+    quick.click('#jaVerify')
+    expect(quick.locator('#jaMessage')).to_contain_text('Not verified.')
+    quick.click('#jaBack')
+    quick.click('#jaOut')
+    wrong=tmp/'incomplete.zip'
+    wrong.write_bytes(saved.read_bytes()[:-12])
+    quick.set_input_files('#quickFile',wrong)
+    expect(quick.locator('#jaMessage')).to_contain_text('Could not open')
+    expect(quick.locator('#jaConfirm')).to_have_count(0)
+    quick.close()
+    company.goto(url+'#workspace')
     assert company.locator("#list button").count()==10
     for i in range(1,11):
         uid=f'C-{i:03d}'
@@ -124,13 +161,13 @@ def run(browser,tmp):
     company.set_input_files('#dbInput',tmp/'V.DB')
     company.click('#yes')
     expect(company.locator('#dbNotice')).to_contain_text('V.DB loaded')
-    company.click('[data-nav=customers]');expect(company.locator('#customers')).to_be_visible()
+    company.click('[data-nav=workspace]');expect(company.locator('#workspace')).to_be_visible()
     assert company.is_disabled('#open')
     company.click('#useFixture')
     company.click('#open');sign(company);company.click('#close')
     company.click('[data-nav=database]');expect(company.locator('#database')).to_be_visible()
     company.select_option('#account','5')
-    company.click('[data-nav=customers]');expect(company.locator('#customers')).to_be_visible()
+    company.click('[data-nav=workspace]');expect(company.locator('#workspace')).to_be_visible()
     company.click('#reset');company.click('#yes')
     expect(company.locator('#account')).to_have_value('0')
     company.click('[data-nav=database]');expect(company.locator('#database')).to_be_visible()
@@ -170,7 +207,7 @@ def run(browser,tmp):
     company.reload();company.click('[data-nav=database]');expect(company.locator('#database')).to_be_visible()
     company.set_input_files('#dbInput',snapshot);company.click('#yes')
     expect(company.locator('#dbNotice')).to_contain_text('V.DB loaded')
-    company.click('[data-nav=customers]');expect(company.locator('#customers')).to_be_visible()
+    company.click('[data-nav=workspace]');expect(company.locator('#workspace')).to_be_visible()
     assert company.is_disabled('#open')
     company.set_input_files('#inputs',newzip);company.click('#open')
     company.click('[data-tab="3"]')
@@ -178,7 +215,7 @@ def run(browser,tmp):
     company.click('#close')
     for width in (320,360,768,1280):
         company.set_viewport_size(dict(width=width,height=830))
-        for nav in ['guide','database','customers']:
+        for nav in ['guide','database','login','workspace','customers']:
             company.click('[data-nav='+nav+']');expect(company.locator('#'+nav)).to_be_visible()
             fits(company)
     assert not errors,errors

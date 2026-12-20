@@ -1,22 +1,33 @@
 # ā.online Test Project
 
-[Try the workspace](https://vihargadhesariya.github.io/a-online-test-project/) · [Download the ten-customer kit](https://vihargadhesariya.github.io/a-online-test-project/Sample-kit.zip) · [Read the guide](https://vihargadhesariya.github.io/a-online-test-project/#guide)
+[Sign in](https://vihargadhesariya.github.io/a-online-test-project/#customers) · [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace) · [Download the ten-customer kit](https://vihargadhesariya.github.io/a-online-test-project/Sample-kit.zip) · [Read the guide](https://vihargadhesariya.github.io/a-online-test-project/#guide)
 
 Meridian is a fictional company. Each of its ten customers has a website profile, a branch service request, a CRM follow-up and app preferences. The four views share one record per customer.
 
 **Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. The login exercise simulates both roles. There is no real account service, payment processing, mail delivery or activation. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
-## Try the public company login
+## Sign in with a demo account
+
+1. Open [Sign in](https://vihargadhesariya.github.io/a-online-test-project/#customers) and choose **Continue with ā.online**. Tap a name or search by an optional code such as 002.
+2. Check the customer and select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
+3. Choose **Download my ZIP**. Leave it zipped. Select **Sign out**.
+4. Next time, choose **Upload saved ZIP**, select the same file and confirm the name. The browser matches all six parts to the company share. There is no code to copy.
+
+Every starter account works after refresh. For a revision you edited in [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace), first save its matching V.DB from [Database](https://vihargadhesariya.github.io/a-online-test-project/#database). Load that V.DB before choosing the edited ZIP in a new session. Keep the database separate from the customer ZIP.
+
+This public demonstration simulates company approval and uses temporary browser keys. Anyone can choose any public sample. It does not connect to Google, create a real account or send the ZIP to a server. Only use the fictional files from this project.
+
+## Practise both sides of an approval
 
 [Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
 
-1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Customers** first.
+1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
 2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
 3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
 4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
 5. Choose **Back to account** and **Open record**. Approve this separate request. The four read-only views close after 90 seconds or when you choose **Clear & lock**.
 
-**Log out** keeps the temporary test box available. **End practice**, leaving the Login page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Customers.
+**Log out** keeps the temporary test box available. **End practice**, leaving the Approvals page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Workspace.
 
 See [Login with ā.online](LOGIN.md) for the separate private Joint Access evaluation.
 
@@ -51,7 +62,7 @@ The separate personal page contains the selected fictional identity. It starts w
 
 ## Try it in two minutes
 
-1. Select **C-001 · Aanya Patel**. Click **Open sample**, visit the four tabs and close the record.
+1. Open [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace) and select **C-001 · Aanya Patel**. Click **Open sample**, visit the four tabs and close the record.
 2. Turn off **PAPA**. The record needs all six matching parts. Choose **Restore all**.
 3. Download **Personal page**, **Six files** and **Company share**. Alternatively, unzip the sample kit once and open the C-001 folder.
 4. Open `first.html` in a recent browser with Web Crypto. Select **Choose files** and pick `C-001-r1.vdb` and `C-001-r1.zip` together. You can also select the .vdb first and the ZIP second. Choose **Open record**. On phones that preview HTML without running it, use the online workspace with the same customer selected.
