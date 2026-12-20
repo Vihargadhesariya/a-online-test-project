@@ -6,6 +6,29 @@ Meridian is a fictional company. Each of its ten customers has a website profile
 
 **Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. It has no customer authentication, payments, mail delivery or activation service. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
+## Customer directory
+
+Search by name, country, city or ID. The IDs and existing file pairs are unchanged.
+
+| ID | Fictional customer | City | Country |
+| --- | --- | --- | --- |
+| C-001 | Aanya Patel | Ahmedabad | India |
+| C-002 | Ethan Brooks | Toronto | Canada |
+| C-003 | Yui Tanaka | Kyoto | Japan |
+| C-004 | Lara Costa | Recife | Brazil |
+| C-005 | Omar Nabil | Cairo | Egypt |
+| C-006 | Zuri Kamau | Nairobi | Kenya |
+| C-007 | Sofía Reyes | Puebla | Mexico |
+| C-008 | Léo Martin | Lyon | France |
+| C-009 | Mia Bennett | Perth | Australia |
+| C-010 | Minji Park | Busan | South Korea |
+
+## Test what opens
+
+The public workspace preloads six sample parts and a matching share for every starting record. Anyone can open the samples. Use **Clear six files** to test the share alone. Choose **Use sample files** to restore the public parts.
+
+The separate personal page contains the selected fictional identity. It starts without any parts or share. The demonstration requires all six matching parts and one .vdb to display a record. It has no Glass requirement. Anyone who copies a complete matching pair can read that test revision. K7 company activation is separate from this demo.
+
 ## Try it in two minutes
 
 1. Select **C-001 · Aanya Patel**. Click **Open sample**, visit the four tabs and close the record.
@@ -38,7 +61,7 @@ FROM company ORDER BY customer_id;
 - `first.html` is the offline test page for one ID.
 - The customer ZIP contains PAPA, JALJO, KRISHNA, LITITI, MEMOA and CAMOB as six .dot files. Leave it intact or select all six parts. Do not open .dot files in a word processor.
 - The matching `.vdb` is one company share. Only this file goes back to the fictional operator after an offline update.
-- The root of the kit holds `V.DB`, `existing.csv` and `START.txt`.
+- The root of the kit holds `V.DB`, `existing.csv`, `customers.csv` and `START.txt`. The customer directory lists the ten fictional names and countries. Use `existing.csv` for the join.
 
 The public exercise uses its own training format. The browser checks the selected ID, part set and revision before opening a record. For incoming updates it checks the previous share digest and next revision. The operator cannot validate a new record's contents using the share alone. File checks do not establish who sent the update. Never use this exercise for real banking or customer records.
 
