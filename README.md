@@ -8,6 +8,12 @@ Meridian is a fictional company. Each of its ten customers has a website profile
 
 [Login with ā.online](LOGIN.md) covers the separate Joint Access evaluation and its customer approval flow.
 
+## Try a digital signature
+
+Open a fictional record, expand **Try a digital signature**, choose **Sign sample**, then **Verify**. Change one word and verify again. Restore the original and check it again. This works in the public workspace and all ten personal pages in Sample-kit.zip. A temporary browser key signs a sample receipt for the saved revision. Closing the record clears that exercise.
+
+For actual document files, the separate private [Joint Access signing update](https://xn--yda.online/docs.html#signatures) requires company approval and customer confirmation. It creates a detached .aosig receipt. This public exercise cannot issue a company signature.
+
 ## Customer directory
 
 Search by name, country, city or ID. The IDs and existing file pairs are unchanged.
@@ -38,9 +44,9 @@ The separate personal page contains the selected fictional identity. It starts w
 3. Download **Personal page**, **Six files** and **Company share**. Alternatively, unzip the sample kit once and open the C-001 folder.
 4. Open `first.html` in a recent browser with Web Crypto. Select **Choose files** and pick `C-001-r1.vdb` and `C-001-r1.zip` together. You can also select the .vdb first and the ZIP second. Choose **Open record**. On phones that preview HTML without running it, use the online workspace with the same customer selected.
 5. Change the CRM stage or add a fictional note. Select **Save revision**. Download both revision 2 files. Reopen the new pair in the personal page. Keep the six parts with the customer.
-6. In the original [company tab](https://vihargadhesariya.github.io/a-online-test-project/#database), find **Accept an updated share**, select C-001 and choose only the new .vdb. Compare the full fingerprint shown by both pages before accepting. Download **V.DB**. Reusing the same update should be refused.
+6. In the original [company tab](https://vihargadhesariya.github.io/a-online-test-project/#database), find **Accept an updated share**, select C-001, paste the full SHA-256 supplied by the personal page and choose only the new .vdb. Check the account and revision before accepting. Download **V.DB**. Reusing the same update should be refused.
 
-Editing directly in the company workspace updates its in-memory database immediately. Skip the acceptance step for that route. Each save creates a new pair. Earlier matching pairs can still be opened separately. An explicit snapshot restore can roll the company back.
+Editing directly in the company workspace updates its in-memory database immediately. Skip the acceptance step for that route. Each save creates a new pair. The current tab refuses a known older or conflicting revision. This local example has no durable history across resets or refreshes. Earlier matching pairs can still open independently.
 
 ## Two database examples
 
@@ -66,6 +72,10 @@ FROM company ORDER BY customer_id;
 - The root of the kit holds `V.DB`, `existing.csv`, `customers.csv` and `START.txt`. The customer directory lists the ten fictional names and countries. Use `existing.csv` for the join.
 
 The public exercise uses its own training format. The browser checks the selected ID, part set and revision before opening a record. For incoming updates it checks the previous share digest and next revision. The operator cannot validate a new record's contents using the share alone. File checks do not establish who sent the update. Never use this exercise for real banking or customer records.
+
+## Run the checks
+
+Run python -m unittest test_revision for the adapter. With Python Playwright and its Chromium browser installed, run python browser_checks.py for the offline workflow tests. Optionally set CHROMIUM_EXECUTABLE to a trusted local Chromium executable. The checks use temporary copies of the included fictional kit. No real customer records or service activation are needed.
 
 ## Private K7 trial
 
