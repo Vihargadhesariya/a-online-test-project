@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import os
+import re
 import sqlite3
 import sys
 from contextlib import closing, nullcontext
@@ -77,6 +78,13 @@ def apply(a):
             raise
 
 
+def k7_revision(value):
+    """Preserve the opaque K7 0.50 revision, including leading zeroes."""
+    if re.fullmatch(r"[0-9a-f]{32}", value) is None:
+        raise argparse.ArgumentTypeError("Use the previous K7 .vdb rev (32 lowercase hex characters).")
+    return value
+
+
 def main():
     if os.name=="posix":os.umask(0o077)
     cli=argparse.ArgumentParser(description=__doc__)
@@ -88,7 +96,7 @@ def main():
         if action in ("link","update"):
             part.add_argument("share")
             part.add_argument("fingerprint")
-        if action=="update":part.add_argument("previous",type=int)
+        if action=="update":part.add_argument("previous",type=k7_revision)
         if action=="export":part.add_argument("filename")
     args=cli.parse_args()
     if not (ROOT/"aonline.py").is_file() or not (ROOT/"start.py").is_file():

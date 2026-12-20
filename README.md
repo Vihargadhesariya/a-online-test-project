@@ -6,6 +6,8 @@ Meridian is a fictional company. Each of its ten customers has a website profile
 
 **Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. It has no customer authentication, payments, mail delivery or activation service. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
+[Login with ā.online](LOGIN.md) covers the separate Joint Access evaluation and its customer approval flow.
+
 ## Customer directory
 
 Search by name, country, city or ID. The IDs and existing file pairs are unchanged.
@@ -72,7 +74,7 @@ The public samples and the original K7 0.50 installation use **different formats
 1. Follow the [official setup and handover guide](https://xn--yda.online/docs.html#handover) for a separate, authorised K7 test installation on a private machine. Use its Python environment. Keep this installation outside the web folder and outside Git.
 2. Copy only `k7_trial.py` and `existing.csv` next to `start.py` in that installation. Choose **one** storage mode once. Use `python k7_trial.py prepare direct` for K7's own V.DB or `python k7_trial.py prepare existing` for a new SQLite database seeded with the ten fictional customers. The latter passes its connection to K7. Use a separate installation to compare the other option.
 3. Run `python k7_trial.py enrol C-001`. Keep the generated `test-company/C-001/first.html` private. Verify the fingerprint through a separate trusted channel. Repeat for C-002 through C-010 as needed. Keep the initial page and the original database. Do not enrol an ID twice.
-4. The fictional holder follows the **K7** page locally, keeps the private parts and returns only the K7 .vdb. Obtain the verified SHA-256 separately. Replace the placeholders in the commands below with the actual verified values.
+4. The fictional holder follows the **K7** page locally, keeps the private parts and returns only the K7 .vdb. Obtain the verified SHA-256 separately. Replace the placeholders in the commands below with verified values. For PRIOR_REVISION, copy the entire rev string from the previously accepted K7 .vdb, including any leading zeroes. K7 uses 32 lowercase hexadecimal characters. The public exercise uses a different revision format.
 
 ```sh
 python k7_trial.py link C-001 original.vdb VERIFIED_SHA256
