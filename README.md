@@ -6,11 +6,15 @@ Meridian is a fictional company. Each of its ten customers has a website profile
 
 **Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. The login exercise simulates both roles. There is no real account service, payment processing, mail delivery or activation. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
+## Open the public exercise locally
+
+Download the repository ZIP, extract it, then run `python start.py` in the extracted folder. The launcher checks the local sample files and opens the page in your browser. You can also open index.html directly. To check the two files without opening the page, run `python start.py --check`. The check detects mismatched files in this copy. Verify the source separately. The exercise uses public fictional files only.
+
 ## Two separate downloads
 
 **Public demonstration only.** Every fictional account has its own .vkey. The public page can supply all ten demo keys. Customer ZIPs contain exactly six .dot files. The separate .vkey is required in the quick login, full approvals and offline test pages. The browser reads the selected file locally. Never select a real key here.
 
-Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.52](https://xn--yda.online/docs.html#vkey).
+Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.53](https://xn--yda.online/docs.html#vkey).
 
 ## Sign in with a demo account
 

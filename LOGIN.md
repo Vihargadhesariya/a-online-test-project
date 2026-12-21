@@ -1,10 +1,14 @@
 # Login with ā.online
 
+## Open the public exercise locally
+
+Download the repository ZIP, extract it, then run `python start.py` in the extracted folder. The launcher checks the local sample files and opens the page in your browser. You can also open index.html directly. To check the two files without opening the page, run `python start.py --check`. The check detects mismatched files in this copy. Verify the source separately. The exercise uses public fictional files only.
+
 ## Two separate downloads
 
 **Public demonstration only.** Every fictional account has its own .vkey. The public page can supply all ten demo keys. Customer ZIPs contain exactly six .dot files. The separate .vkey is required in the quick login, full approvals and offline test pages. The browser reads the selected file locally. Never select a real key here.
 
-Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.52](https://xn--yda.online/docs.html#vkey).
+Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.53](https://xn--yda.online/docs.html#vkey).
 
 ## Sign in with a demo account
 
@@ -29,9 +33,9 @@ This public demonstration simulates company approval and uses temporary browser 
 
 **Log out** keeps the temporary test box available. **End practice**, leaving the Approvals page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Workspace.
 
-## Private Joint Access 0.52
+## Private Joint Access 0.53
 
-**For a separately installed Joint Access 0.52 evaluation.** The public Meridian workspace uses fictional samples and publishes their parts. Never select a personal box, company invitation, customer record or activation file there. Downloading this test project does not install a login service.
+**For a separately installed Joint Access 0.53 evaluation.** The public Meridian workspace uses fictional samples and publishes their parts. Never select a personal box, company invitation, customer record or activation file there. Downloading this test project does not install a login service.
 
 ### Customer
 
@@ -44,6 +48,8 @@ This public demonstration simulates company approval and uses temporary browser 
 Keep the .vkey, private parts, PIN and return code away from support agents. After three incorrect approved PIN attempts the account pauses for 48 hours. One more wrong approved attempt after that delay pauses it for six days. A final mistake after both parties acknowledge the warning permanently retires the account's access keys in that installation. There is no reset in the evaluation service.
 
 ### Developer
+
+For a verified, separately delivered company kit, run `python start.py` in **that kit**. Keep the setup key outside the kit and follow START.md for issuer approval. The Test Project launcher only opens the demo.
 
 Run the private company package on a verified K7 0.50 installation. Keep the service, ledger and credentials outside Git and outside the web root. The private package includes a local login example and a guide to binding the start and redemption steps to the same application session. A public button alone cannot authenticate anyone.
 
