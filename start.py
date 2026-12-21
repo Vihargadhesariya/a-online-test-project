@@ -6,7 +6,7 @@ import webbrowser
 
 root = Path(__file__).resolve().parent
 checks = {
-    'index.html': 'c4cbe00ada50a79e5b7d12cadd368d6b5b8050fde3fe7f7ee0956091ef1608ba',
+    'index.html': 'aa6ba7574ff2f221003992fb0804eb6f8a588fb369ee0c0dcd0b4377c2819b19',
     'Sample-kit.zip': '59c3c609724a8de78685662fbb5cd015c9f3be026b2c89c1df4a85eb7344f8ea',
 }
 

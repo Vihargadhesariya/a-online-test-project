@@ -19,7 +19,7 @@ Use this version’s sample files together. Earlier kits use another format. No 
 ## Sign in with a demo account
 
 1. Open [Sign in](https://vihargadhesariya.github.io/a-online-test-project/#customers) and choose **Continue with ā.online**. Tap a name or search by an optional code such as 002.
-2. Choose **Download six-file ZIP** and **Download .vkey** separately. Choose **Choose .vkey**, select that demo key and check the customer. Select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
+2. Choose **Download six-file ZIP** and **Download .vkey** separately. Select **Choose ZIP + .vkey** and pick both saved files together or one at a time. Check the customer. Select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
 3. You can also use **Download my ZIP** and **Download my .vkey** while signed in. Leave the ZIP intact. Select **Sign out**.
 4. Next time, choose **Upload ZIP + .vkey**, select both files together and confirm the name. The browser checks the six parts and key against the company share. There is no code to copy.
 
@@ -31,7 +31,7 @@ This public demonstration simulates company approval and uses temporary browser 
 
 [Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
 
-1. Choose one of the ten fictional customers. Select **Sign up**, download the demo .vkey, select it and then choose **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
+1. Choose one of the ten fictional customers. Select **Sign up**, download the sample ZIP and .vkey separately, choose both files and then choose **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
 2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
 3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
 4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
