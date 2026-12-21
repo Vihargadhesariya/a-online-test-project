@@ -1,11 +1,17 @@
 # Login with ā.online
 
+## Two separate downloads
+
+**Public demonstration only.** Every fictional account has its own .vkey. The public page can supply all ten demo keys. Customer ZIPs contain exactly six .dot files. The separate .vkey is required in the quick login, full approvals and offline test pages. The browser reads the selected file locally. Never select a real key here.
+
+Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.52](https://xn--yda.online/docs.html#vkey).
+
 ## Sign in with a demo account
 
 1. Open [Sign in](https://vihargadhesariya.github.io/a-online-test-project/#customers) and choose **Continue with ā.online**. Tap a name or search by an optional code such as 002.
-2. Check the customer and select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
-3. Choose **Download my ZIP**. Leave it zipped. Select **Sign out**.
-4. Next time, choose **Upload saved ZIP**, select the same file and confirm the name. The browser matches all six parts to the company share. There is no code to copy.
+2. Choose **Download six-file ZIP** and **Download .vkey** separately. Choose **Choose .vkey**, select that demo key and check the customer. Select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
+3. You can also use **Download my ZIP** and **Download my .vkey** while signed in. Leave the ZIP intact. Select **Sign out**.
+4. Next time, choose **Upload ZIP + .vkey**, select both files together and confirm the name. The browser checks the six parts and key against the company share. There is no code to copy.
 
 Every starter account works after refresh. For a revision you edited in [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace), first save its matching V.DB from [Database](https://vihargadhesariya.github.io/a-online-test-project/#database). Load that V.DB before choosing the edited ZIP in a new session. Keep the database separate from the customer ZIP.
 
@@ -15,7 +21,7 @@ This public demonstration simulates company approval and uses temporary browser 
 
 [Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
 
-1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
+1. Choose one of the ten fictional customers. Select **Sign up**, download the demo .vkey, select it and then choose **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
 2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
 3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
 4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
@@ -23,19 +29,19 @@ This public demonstration simulates company approval and uses temporary browser 
 
 **Log out** keeps the temporary test box available. **End practice**, leaving the Approvals page or reloading clears the practice account and its keys. Hiding the tab locks an active session. Both roles and the simulated PIN run in one browser tab. The signatures use two temporary browser keys and carry no company authority. Anyone can still open the public samples in Workspace.
 
-## Private Joint Access 0.51
+## Private Joint Access 0.52
 
-**For a separately installed Joint Access 0.51 evaluation.** The public Meridian workspace uses fictional samples and publishes their parts. Never select a personal box, company invitation, customer record or activation file there. Downloading this test project does not install a login service.
+**For a separately installed Joint Access 0.52 evaluation.** The public Meridian workspace uses fictional samples and publishes their parts. Never select a personal box, company invitation, customer record or activation file there. Downloading this test project does not install a login service.
 
 ### Customer
 
-1. Check the company address independently. Use the private invitation on the company's own page. Choose a six-digit PIN and save vihar.box. Verify the download before completing setup.
-2. Start sign-in on the company's website. On its approved page, select your current box or all six matching private parts. Choose **Login with ā.online**.
+1. Check the company address independently. Use the private invitation on the company's own page. Choose a six-digit PIN and save vihar.box and the separate .vkey. Verify both downloads before completing setup.
+2. Start sign-in on the company's website. On its approved page, select your current box or all six matching private parts and then the separate .vkey. Choose **Login with ā.online**.
 3. Compare the company, operation and 16-character confirmation value with the operator through a separate trusted channel. Decline any request you did not start. After the operator approves, enter your PIN and confirm.
 4. Enter the one-time return code only in the app that started the request. It expires after 60 seconds. An approved login gives the app an account reference. Viewing or changing a record requires a new request for that specific action.
-5. To save changes, download and verify the replacement box before the operator approves the update. Keep the old box until acceptance. Only the current box works with the current service record.
+5. To save changes, download and verify the replacement box before the operator approves the update. Keep the same .vkey and the old box until acceptance. Only the current box works with the current service record.
 
-Keep the private parts, PIN and return code away from support agents. After three incorrect approved PIN attempts the account pauses for 48 hours. One more wrong approved attempt after that delay pauses it for six days. A final mistake after both parties acknowledge the warning permanently retires the account's access keys in that installation. There is no reset in the evaluation service.
+Keep the .vkey, private parts, PIN and return code away from support agents. After three incorrect approved PIN attempts the account pauses for 48 hours. One more wrong approved attempt after that delay pauses it for six days. A final mistake after both parties acknowledge the warning permanently retires the account's access keys in that installation. There is no reset in the evaluation service.
 
 ### Developer
 

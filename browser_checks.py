@@ -39,7 +39,7 @@ def run(browser,tmp):
         expect(page.locator("#signatureState")).to_contain_text("Verified.")
         fits(page)
     with zipfile.ZipFile(ROOT/"Sample-kit.zip") as z:
-        assert z.testzip() is None
+        assert z.testzip() is None and not any(n.endswith('.vkey') for n in z.namelist())
         for path in z.namelist():
             assert (tmp/path).resolve().is_relative_to(tmp)
         z.extractall(tmp)
@@ -51,6 +51,14 @@ def run(browser,tmp):
     expect(quick.locator('[data-pick]')).to_have_count(10)
     quick.fill('.quick-filter input','002')
     quick.click('[data-pick="C-002"]')
+    assert quick.locator('#jaConfirm').count()==0
+    quickkey=save(quick,'#setupKey','quick.vkey')
+    assert quickkey.stat().st_size==96
+    invalidkey=tmp/'wrong.vkey'
+    invalidkey.write_text(chr(0x2800)*32)
+    quick.set_input_files('#practiceVkey',invalidkey)
+    expect(quick.locator('#jaMessage')).to_contain_text('Data locked')
+    quick.set_input_files('#practiceVkey',quickkey)
     quick.click('#jaConfirm')
     expect(quick.locator('#jaHint')).to_contain_text('locked')
     saved=save(quick,'#easySave','saved.zip')
@@ -61,7 +69,11 @@ def run(browser,tmp):
             assert held.read(part)==known.read(part)
     quick.click('#jaOut')
     quick.reload()
-    quick.set_input_files('#quickFile',saved)
+    for incomplete in [saved,quickkey,[saved,invalidkey]]:
+        quick.set_input_files('#quickFile',incomplete)
+        expect(quick.locator('#jaMessage')).to_contain_text('Could not open')
+        assert not quick.locator('#jaConfirm').count()
+    quick.set_input_files('#quickFile',[saved,quickkey])
     expect(quick.locator('#jaBody')).to_contain_text('Ethan Brooks')
     for action in ['jaConfirm','jaRead','jaConfirm']:
         quick.click('#'+action)
@@ -80,7 +92,16 @@ def run(browser,tmp):
     quick.set_input_files('#quickFile',wrong)
     expect(quick.locator('#jaMessage')).to_contain_text('Could not open')
     expect(quick.locator('#jaConfirm')).to_have_count(0)
+    quick.goto(url+'#login');quick.click('#jaEnroll')
+    quick.set_input_files('#practiceVkey',invalidkey)
+    expect(quick.locator('#jaMessage')).to_contain_text('Data locked')
+    manualkey=save(quick,'#setupKey','manual.vkey')
+    quick.set_input_files('#practiceVkey',manualkey)
+    for btn in ['jaLogin','jaApprove','jaConfirm','jaRedeem','jaRead','jaApprove','jaConfirm']:
+        quick.click('#'+btn)
+    expect(quick.locator('.ja-record .ja-panel')).to_have_count(4)
     quick.close()
+    keys=[]
     company.goto(url+'#workspace')
     assert company.locator("#list button").count()==10
     for i in range(1,11):
@@ -90,6 +111,10 @@ def run(browser,tmp):
         share=folder/(uid+'-r1.vdb')
         parts=folder/(uid+'-r1.zip')
         company.click('[data-customer="'+uid+'"]')
+        vkey=save(company,'#getVkey',uid+'.vkey')
+        assert all(other.read_bytes()!=vkey.read_bytes() for other in keys)
+        keys.append(vkey)
+        assert all(0x2800<=ord(ch)<=0x28ff for ch in vkey.read_text())
         html=save(company,"#personal",uid+"-page.html")
         assert html.read_bytes()==(folder/"first.html").read_bytes()
         assert save(company,"#share",uid+"-export.vdb").read_bytes()==share.read_bytes()
@@ -97,6 +122,15 @@ def run(browser,tmp):
         page.goto(html.as_uri())
         assert page.is_disabled('#open') and page.inner_text('#person')=='Data locked'
         page.set_input_files('#inputs',[share,parts])
+        expect(page.locator('#feedback')).to_contain_text('separate .vkey')
+        assert page.is_disabled('#open') and page.inner_text('#person')=='Data locked'
+        page.set_input_files('#keyInput',quickkey if i!=2 else keys[0])
+        expect(page.locator('#feedback')).to_contain_text('Data locked')
+        assert page.is_disabled('#open')
+        page.set_input_files('#inputs',[share,parts,vkey])
+        expect(page.locator('#open')).to_be_enabled()
+        page.click('#forgetVkey');assert page.is_disabled('#open')
+        page.set_input_files('#keyInput',vkey)
         expect(page.locator('#open')).to_be_enabled()
         for j in range(6):
             page.locator('#pieces button').nth(j).click()
@@ -123,7 +157,7 @@ def run(browser,tmp):
                 assert Path(f).name==f
             archive.extractall(tmp/'parts')
         files=sorted((tmp/'parts').glob('*.dot'))
-        page.set_input_files('#inputs',files)
+        page.set_input_files('#inputs',files+[vkey])
         expect(page.locator('#open')).to_be_enabled()
         page.set_input_files('#inputs',tmp/'C-002/C-002-r1.zip')
         expect(page.locator('#feedback')).to_contain_text('Wrong customer')
@@ -140,6 +174,8 @@ def run(browser,tmp):
         for pos,file in enumerate(files):
             page.set_input_files('#inputs',file)
             expect(page.locator('#partCount')).to_contain_text(str(pos+1)+' of 6')
+        assert page.is_disabled('#open')
+        page.set_input_files('#keyInput',vkey)
         page.click('#open')
         page.fill('#note','Fictional update')
         page.click('#add')
@@ -150,12 +186,12 @@ def run(browser,tmp):
         page.set_input_files('#inputs',[share,parts])
         expect(page.locator('#feedback')).to_contain_text('older or conflicts')
         assert page.is_disabled('#open')
-        page.set_input_files('#inputs',[revision,newzip])
+        page.set_input_files('#inputs',[revision,newzip,vkey])
         page.click('#open')
         expect(page.locator('#entries')).to_contain_text('Fictional update')
         page.click('#close')
     first.close()
-    print('All ten personal downloads match. PASS 60 missing parts, 40 views, 10 signature exercises and import checks.')
+    print('All ten personal downloads match. PASS 10 separate keys, missing, removed and wrong keys, login, 60 missing parts, 40 views, 10 signature exercises and import checks.')
     company.click('#clearSample')
     company.click('[data-nav=database]');expect(company.locator('#database')).to_be_visible()
     company.set_input_files('#dbInput',tmp/'V.DB')
@@ -164,6 +200,8 @@ def run(browser,tmp):
     company.click('[data-nav=workspace]');expect(company.locator('#workspace')).to_be_visible()
     assert company.is_disabled('#open')
     company.click('#useFixture')
+    assert company.is_disabled('#open')
+    company.set_input_files('#keyInput',keys[int(company.input_value('#account'))])
     company.click('#open');sign(company);company.click('#close')
     company.click('[data-nav=database]');expect(company.locator('#database')).to_be_visible()
     company.select_option('#account','5')
@@ -209,7 +247,7 @@ def run(browser,tmp):
     expect(company.locator('#dbNotice')).to_contain_text('V.DB loaded')
     company.click('[data-nav=workspace]');expect(company.locator('#workspace')).to_be_visible()
     assert company.is_disabled('#open')
-    company.set_input_files('#inputs',newzip);company.click('#open')
+    company.set_input_files('#inputs',[newzip,keys[0]]);company.click('#open')
     company.click('[data-tab="3"]')
     expect(company.locator('#entries')).to_contain_text('Fictional update')
     company.click('#close')

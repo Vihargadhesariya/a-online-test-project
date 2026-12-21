@@ -6,12 +6,18 @@ Meridian is a fictional company. Each of its ten customers has a website profile
 
 **Use fictional data only.** The starter records and all their parts are public. This exercise runs in the browser. The login exercise simulates both roles. There is no real account service, payment processing, mail delivery or activation. A refresh resets the workspace. Keep your downloads to continue later. Never put real data or activation material in this repository.
 
+## Two separate downloads
+
+**Public demonstration only.** Every fictional account has its own .vkey. The public page can supply all ten demo keys. Customer ZIPs contain exactly six .dot files. The separate .vkey is required in the quick login, full approvals and offline test pages. The browser reads the selected file locally. Never select a real key here.
+
+Use this version’s sample files together. Earlier kits use another format. No existing downloads are modified. For the private company flow see [Joint Access 0.52](https://xn--yda.online/docs.html#vkey).
+
 ## Sign in with a demo account
 
 1. Open [Sign in](https://vihargadhesariya.github.io/a-online-test-project/#customers) and choose **Continue with ā.online**. Tap a name or search by an optional code such as 002.
-2. Check the customer and select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
-3. Choose **Download my ZIP**. Leave it zipped. Select **Sign out**.
-4. Next time, choose **Upload saved ZIP**, select the same file and confirm the name. The browser matches all six parts to the company share. There is no code to copy.
+2. Choose **Download six-file ZIP** and **Download .vkey** separately. Choose **Choose .vkey**, select that demo key and check the customer. Select **Continue**. Choose **Open my record** or **Sign a receipt**. Each action needs a separate confirmation.
+3. You can also use **Download my ZIP** and **Download my .vkey** while signed in. Leave the ZIP intact. Select **Sign out**.
+4. Next time, choose **Upload ZIP + .vkey**, select both files together and confirm the name. The browser checks the six parts and key against the company share. There is no code to copy.
 
 Every starter account works after refresh. For a revision you edited in [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace), first save its matching V.DB from [Database](https://vihargadhesariya.github.io/a-online-test-project/#database). Load that V.DB before choosing the edited ZIP in a new session. Keep the database separate from the customer ZIP.
 
@@ -21,7 +27,7 @@ This public demonstration simulates company approval and uses temporary browser 
 
 [Open Login with ā.online](https://vihargadhesariya.github.io/a-online-test-project/#login) and play both roles at Meridian. Use the public samples only. Never enter a real PIN or upload personal files.
 
-1. Choose one of the ten fictional customers. Select **Sign up** and then **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
+1. Choose one of the ten fictional customers. Select **Sign up**, download the demo .vkey, select it and then choose **Login with ā.online**. If a part is missing, restore it under **Workspace** first.
 2. Check the customer, action and 16 characters. Select **Approve as company**, then **Approve once with demo PIN**. You can also decline to see what happens.
 3. Choose **Return to Meridian** within 60 seconds. This uses the practice code once. The record remains locked.
 4. Choose **Sign receipt**, approve as the company and select **Sign with demo PIN**. Try **Verify signatures**, **Change a word** and another verification. Restore the original to check it again.
@@ -56,26 +62,26 @@ Search by name, country, city or ID. The IDs and existing file pairs are unchang
 
 ## Test what opens
 
-The public workspace preloads six sample parts and a matching share for every starting record. Anyone can open the samples. Use **Clear six files** to test the share alone. Choose **Use sample files** to restore the public parts.
+The public workspace preloads six sample parts and a matching share for every starting record. Anyone can download the public demo .vkey for a sample. Choose it to open the matching record. Use **Clear six files** to test the share alone. Choose **Use sample files** to restore the public parts.
 
-The separate personal page contains the selected fictional identity. It starts without any parts or share. The demonstration requires all six matching parts and one .vdb to display a record. It has no Glass requirement. Anyone who copies a complete matching pair can read that test revision. K7 company activation is separate from this demo.
+The separate personal page contains the selected fictional identity. It starts without any parts or share. The demonstration requires all six matching parts, the separate .vkey and one .vdb to display a record. It has no Glass requirement. Anyone who copies all matching files including the .vkey can read that test revision. K7 company activation is separate from this demo.
 
 ## Try it in two minutes
 
-1. Open [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace) and select **C-001 · Aanya Patel**. Click **Open sample**, visit the four tabs and close the record.
+1. Open [Workspace](https://vihargadhesariya.github.io/a-online-test-project/#workspace) and select **C-001 · Aanya Patel**. Choose **Download .vkey**, select it with **Choose .vkey**, then click **Open sample**, visit the four tabs and close the record.
 2. Turn off **PAPA**. The record needs all six matching parts. Choose **Restore all**.
 3. Download **Personal page**, **Six files** and **Company share**. Alternatively, unzip the sample kit once and open the C-001 folder.
-4. Open `first.html` in a recent browser with Web Crypto. Select **Choose files** and pick `C-001-r1.vdb` and `C-001-r1.zip` together. You can also select the .vdb first and the ZIP second. Choose **Open record**. On phones that preview HTML without running it, use the online workspace with the same customer selected.
-5. Change the CRM stage or add a fictional note. Select **Save revision**. Download both revision 2 files. Reopen the new pair in the personal page. Keep the six parts with the customer.
+4. Open `first.html` in a recent browser with Web Crypto. Select **Choose files** and pick `C-001-r1.vdb`, `C-001-r1.zip` and `C-001.vkey` together. You can also select the .vdb first, then the ZIP and the key separately. Choose **Open record**. On phones that preview HTML without running it, use the online workspace with the same customer selected.
+5. Change the CRM stage or add a fictional note. Select **Save revision**. Download both revision 2 files. Reopen both with the same .vkey in the personal page. Keep the six parts with the customer.
 6. In the original [company tab](https://vihargadhesariya.github.io/a-online-test-project/#database), find **Accept an updated share**, select C-001, paste the full SHA-256 supplied by the personal page and choose only the new .vdb. Check the account and revision before accepting. Download **V.DB**. Reusing the same update should be refused.
 
-Editing directly in the company workspace updates its in-memory database immediately. Skip the acceptance step for that route. Each save creates a new pair. The current tab refuses a known older or conflicting revision. This local example has no durable history across resets or refreshes. Earlier matching pairs can still open independently.
+Editing directly in the company workspace updates its in-memory database immediately. Skip the acceptance step for that route. Each save creates a new pair. The current tab refuses a known older or conflicting revision. This local example has no durable history across resets or refreshes. Earlier matching sets can still open with their key in a fresh session.
 
 ## Two database examples
 
 | Option | How to try it | Result |
 | --- | --- | --- |
-| Direct V.DB | Download V.DB, refresh, then choose Load V.DB. | One SQLite snapshot with ten shares. Supply the matching ZIP for an updated record. |
+| Direct V.DB | Download V.DB, refresh, then choose Load V.DB. | One SQLite snapshot with ten shares. Supply the matching ZIP and .vkey for an updated record. |
 | Existing data | Choose Use example list or load [existing.csv](existing.csv). Select Joined CSV. | The report joins the plan and branch to the current share revision by customer ID. The input rows stay unchanged. |
 
 For CSV tests use the header `customer_id,plan,branch`, one unique C-001 style ID per row, and simple alphanumeric plan and branch names. The example supports 1 to 200 rows with at least one matching customer ID. Only snapshots from this project can be reloaded. The browser does not connect to live databases.
@@ -92,6 +98,7 @@ FROM company ORDER BY customer_id;
 - `first.html` is the offline test page for one ID.
 - The customer ZIP contains PAPA, JALJO, KRISHNA, LITITI, MEMOA and CAMOB as six .dot files. Leave it intact or select all six parts. Do not open .dot files in a word processor.
 - The matching `.vdb` is one company share. Only this file goes back to the fictional operator after an offline update.
+- Download the matching .vkey separately from Workspace. It stays the same across edits for this customer. There is no .vkey file inside either ZIP.
 - The root of the kit holds `V.DB`, `existing.csv`, `customers.csv` and `START.txt`. The customer directory lists the ten fictional names and countries. Use `existing.csv` for the join.
 
 The public exercise uses its own training format. The browser checks the selected ID, part set and revision before opening a record. For incoming updates it checks the previous share digest and next revision. The operator cannot validate a new record's contents using the share alone. File checks do not establish who sent the update. Never use this exercise for real banking or customer records.
@@ -100,7 +107,7 @@ The public exercise uses its own training format. The browser checks the selecte
 
 Run python -m unittest test_revision for the adapter. With Python Playwright and its Chromium browser installed, run python browser_checks.py for the offline workflow tests. Optionally set CHROMIUM_EXECUTABLE to a trusted local Chromium executable. The checks use temporary copies of the included fictional kit. No real customer records or service activation are needed.
 
-## Private K7 trial
+## Legacy K7 0.50 trial without .vkey
 
 The public samples and the original K7 0.50 installation use **different formats**. Keep them separate. [k7_trial.py](k7_trial.py) is an optional local operator adapter for the original K7 API. There is no K7 or issuer software in this repository.
 
